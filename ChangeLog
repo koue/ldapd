@@ -1,3 +1,113 @@
+2026-12-22 14:14  bluhm
+
+	* usr.sbin/ldapd/ldapd.c: Check account expiration in
+	  ldapd_auth_classful().
+
+	  With {BSDAUTH}username#class in userPassword, ldapd calls
+	  auth_verify() directly with the given login class instead of
+	  auth_userokay().  Use the same expire check as in libc after
+	  auth_verify().
+
+	  from bluhm@; OK millert@
+
+	  this is errata/8.0/039_ldapdauth.patch.sig
+
+2026-12-22 14:12  bluhm
+
+	* usr.sbin/ldapd/ldapd.c: Check account expiration in
+	  ldapd_auth_classful().
+
+	  With {BSDAUTH}username#class in userPassword, ldapd calls
+	  auth_verify() directly with the given login class instead of
+	  auth_userokay().  Use the same expire check as in libc after
+	  auth_verify().
+
+	  from bluhm@; OK millert@
+
+	  this is errata/7.9/073_ldapdauth.patch.sig
+
+2026-12-14 20:00  bluhm
+
+	* usr.sbin/ldapd/ldapd.c: Check account expiration in
+	  ldapd_auth_classful().
+
+	  With {BSDAUTH}username#class in userPassword, ldapd calls
+	  auth_verify() directly with the given login class instead of
+	  auth_userokay().  Use the same expire check as in libc after
+	  auth_verify().
+
+	  OK millert@
+
+2026-12-14 19:02  bluhm
+
+	* lib/libc/gen/authenticate.c: Check account expiration in
+	  auth_usercheck() and auth_userokay().
+
+	  The challenge-response API (auth_userchallenge() and
+	  auth_userresponse()) already check for an expired account.  This
+	  makes the basic auth API (auth_usercheck() and auth_userokay())
+	  do the same.
+
+	  Programs calling the auth_approval() function already include the
+	  check for an expired account.
+
+	  from Acts1631 from millert@
+
+	  this is errata/8.0/038_libcauth.patch.sig
+
+2026-12-14 19:01  bluhm
+
+	* lib/libc/gen/authenticate.c: Check account expiration in
+	  auth_usercheck() and auth_userokay().
+
+	  The challenge-response API (auth_userchallenge() and
+	  auth_userresponse()) already check for an expired account.  This
+	  makes the basic auth API (auth_usercheck() and auth_userokay())
+	  do the same.
+
+	  Programs calling the auth_approval() function already include the
+	  check for an expired account.
+
+	  from Acts1631 from millert@
+
+	  this is errata/7.9/072_libcauth.patch.sig
+
+2026-12-01 16:18  millert
+
+	* lib/libc/gen/authenticate.c: Check account expiration in
+	  auth_usercheck() and auth_userokay().
+
+	  The challenge-response API (auth_userchallenge() and
+	  auth_userresponse()) already check for an expired account.  This
+	  makes the basic auth API (auth_usercheck() and auth_userokay())
+	  do the same.
+
+	  Programs calling the auth_approval() function already include the
+	  check for an expired account.
+
+	  From Acts1631
+
+2026-11-15 14:15  martijn
+
+	* lib/libutil/ber.c: Limit ober_read_element()'s recursion to the
+	  arbitrary number of 128.
+
+	  OK tb@
+
+2026-10-22 04:39  bket
+
+	* usr.sbin/ldapd/namespace.c: Remove redundant evtimer_pending()
+	  and signal_pending() checks
+
+	  event_del() has no effect when an event is not pending, so there
+	  is no need to check its state before deleting timer and signal
+	  events in ldapd, radiusd, and vmd.
+
+	  These are mechanical cleanups with no change in event scheduling
+	  or callback behaviour.
+
+	  Reads OK florian@
+
 2026-09-10 20:24  bluhm
 
 	* usr.sbin/ldapd/: auth.c, conn.c, ldapd.c, ldapd.h, ldape.c:
