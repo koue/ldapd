@@ -34,6 +34,8 @@
 #include <sys/sysctl.h>
 #include <limits.h>
 
+#include "getexecpath.h"
+
 int
 getexecpath(char *path, size_t size) {
     int mib[4];
